@@ -159,60 +159,71 @@ const App = {
         setTimeout(function(){ alert.style.display = "none"; }, 600);
     },
 
-    register: async function(user) {
-        console.log(user);
-        const fullname = document.getElementById(user+'FullName').value;
-        const age = document.getElementById(user+'Age').value;
-        const selectedGender = document.querySelector("input[name='gender']:checked");
-        const gender = (selectedGender) ? selectedGender.value : null;
-        const medical_id = document.getElementById(user+'MedicalID').value;
-        const blood_type = document.getElementById(user+'BloodType').value;
-        let checkboxes = document.querySelectorAll("input[name='Organ']:checked");
-        let organ = [];
-        checkboxes.forEach((checkbox) => {
-            organ.push(checkbox.value);
-        });
-        const weight = document.getElementById(user+'Weight').value;
-        const height = document.getElementById(user+'Height').value;
+   register: async function(user) {
+    console.log(user);
+    
+    // Get all input values
+    const fullname = document.getElementById(user+'FullName').value;
+    const age = document.getElementById(user+'Age').value;
+    const selectedGender = document.querySelector("input[name='gender']:checked");
+    const gender = (selectedGender) ? selectedGender.value : null;
+    const medical_id = document.getElementById(user+'MedicalID').value;
+    const blood_type = document.getElementById(user+'BloodType').value;
+    let checkboxes = document.querySelectorAll("input[name='Organ']:checked");
+    let organ = [];
+    checkboxes.forEach((checkbox) => {
+        organ.push(checkbox.value);
+    });
+    const weight = document.getElementById(user+'Weight').value;
+    const height = document.getElementById(user+'Height').value;
 
-        let checkedValues = false;
-        checkedValues = checkInputValues(user, fullname, age, gender, medical_id, organ, weight, height);
-        console.log("Values Checked");
-        var warning = document.querySelector(".alert.warning");
-        if (checkedValues) {
-            let validate;
-            if (user=="Pledge") {
-                validate = await this.contractInstance.methods.validatePledge(medical_id).call();
-                console.log(validate);
-            }
-            else if (user=="Donor") {
-                validate = await this.contractInstance.methods.validateDonor(medical_id).call();
-                console.log(validate);
-            }
-            else if (user=="Patient") {
-                validate = await this.contractInstance.methods.validatePatient(medical_id).call();
-                console.log(validate);
-            }
+    // ✅ Check if consent checkbox is checked for Donor or Patient
+    if ((user === "Donor" && !document.getElementById("DonorConsent").checked) ||
+        (user === "Patient" && !document.getElementById("PatientConsent").checked)) {
+        showWarning(user, "You must agree to the consent form", "#ff9800");
+        return;
+    }
 
-            if (!validate) {        
-                console.log(fullname, age, gender, medical_id, blood_type, organ, weight, height);
-                if (user=="Pledge")
-                    this.setPledge(fullname, age, gender, medical_id, blood_type, organ, weight, height);
-                else if (user=="Donor")
-                    this.setDonor(fullname, age, gender, medical_id, blood_type, organ, weight, height);
-                else if (user=="Patient") 
-                    this.setPatient(fullname, age, gender, medical_id, blood_type, organ, weight, height);
-                showWarning(user, "Registration Successful!", "#04AA6D");
-                setTimeout(function(){
-                    warning.style.opacity = "0";
-                    setTimeout(function(){ warning.style.display = "none"; }, 1200);
-                }, 5000);
-            }
-            else {
-                showWarning(user, "Medical ID already exists!", "#f44336");
-            }
+    // Validate input values
+    let checkedValues = checkInputValues(user, fullname, age, gender, medical_id, organ, weight, height);
+    console.log("Values Checked");
+    var warning = document.querySelector(".alert.warning");
+
+    if (checkedValues) {
+        let validate;
+        if (user=="Pledge") {
+            validate = await this.contractInstance.methods.validatePledge(medical_id).call();
         }
-    },
+        else if (user=="Donor") {
+            validate = await this.contractInstance.methods.validateDonor(medical_id).call();
+        }
+        else if (user=="Patient") {
+            validate = await this.contractInstance.methods.validatePatient(medical_id).call();
+        }
+
+        if (!validate) {
+            console.log(fullname, age, gender, medical_id, blood_type, organ, weight, height);
+
+            if (user=="Pledge")
+                this.setPledge(fullname, age, gender, medical_id, blood_type, organ, weight, height);
+            else if (user=="Donor")
+                this.setDonor(fullname, age, gender, medical_id, blood_type, organ, weight, height);
+            else if (user=="Patient") 
+                this.setPatient(fullname, age, gender, medical_id, blood_type, organ, weight, height);
+
+            showWarning(user, "Registration Successful!", "#04AA6D");
+            setTimeout(function(){
+                warning.style.opacity = "0";
+                setTimeout(function(){ warning.style.display = "none"; }, 1200);
+            }, 5000);
+        }
+        else {
+            showWarning(user, "Medical ID already exists!", "#f44336");
+        }
+    }
+},
+
+
 
     forwardPledge: async function() {
         const medical_id = document.getElementById('getPledgeMedicalID').innerHTML;

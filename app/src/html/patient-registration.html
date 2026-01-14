@@ -118,11 +118,15 @@
                         <p>Height (cm): <input type="text" id="PatientHeight" placeholder="Height"></p>
 
                         <div id="register">
-                            <p id="PatientValidateCheck"></p>
-                            <p id="PatientConfirmationCheck"></p>
-                            <p id="PatientValuesCheck"></p>
-                            <button type="submit" class="btn btn-primary register" onclick="App.register('Patient')">Register</button>
-                        </div>
+    <p>
+      <input type="checkbox" id="PatientConsent" /> I agree to the consent form
+    </p>
+    <p id="PatientValidateCheck"></p>
+    <p id="PatientConfirmationCheck"></p>
+    <p id="PatientValuesCheck"></p>
+    <button type="submit" class="btn btn-primary register" onclick="App.register('Patient')">Register</button>
+</div>
+
                     </div> <!-- end of col -->                
                 </div> <!-- end of row -->
             </div> <!-- end of container -->
