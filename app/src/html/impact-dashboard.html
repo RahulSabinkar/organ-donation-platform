@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impact Dashboard - Organ Donation Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,600;0,700;0,800;0,900;1,700;1,900&display=swap" rel="stylesheet">
+    <link href="../css/bootstrap.css" rel="stylesheet">
+    <link rel="icon" href="../images/organ-donation-logo-new.svg">
+    <!--
+        Including Chart.js library from a CDN (Content Delivery Network).
+        This allows us to use Chart.js features without downloading it.
+        It's great for beginners as it simplifies setup.
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: "Montserrat", sans-serif !important;
+            background-color: #94e1ff !important;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #94e1ff;
+            height: 100px;
+            width: 100%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            height: 70px;
+            padding: 20px 0px 0px 50px;
+        }
+
+        nav ul {
+            float: right;
+            margin-right: 50px;
+        }
+
+        nav ul li {
+            display: inline-block;
+            line-height: 100px;
+            margin: 0 5px;
+        }
+
+        .btn-primary.homepage {
+            background-color: #005f82;
+            border: none;
+        }
+
+        .btn-primary.homepage:hover {
+            background-color: #004964;
+        }
+
+        a.hover {
+            color: #fff !important;
+        }
+
+        .dashboard-container {
+            width: 100%;
+            max-width: 1200px; /* Maximum width for the dashboard to keep it readable */
+            display: grid; /* Using CSS Grid for a flexible and responsive layout */
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); /* Auto-fit columns, min 300px */
+            gap: 20px; /* Space between grid items */
+            padding: 20px;
+            border-radius: 8px; /* Slightly rounded corners */
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: #005f82;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05); /* Lighter shadow for cards */
+            text-align: center;
+            display: flex; /* Use flexbox for card content */
+            flex-direction: column; /* Stack content vertically */
+            justify-content: space-between; /* Distribute space between items */
+            min-height: 400px;
+        }
+
+        .card h2 {
+            color: #fff;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        /* Styles for the availability table */
+        .availability-table {
+            width: 100%;
+            border-collapse: collapse; /* Removes double borders */
+            margin-top: 15px;
+        }
+
+        .availability-table th, .availability-table td {
+            border: 1px solid #004964; /* Light border for table cells */
+            padding: 12px 15px;
+            text-align: left;
+        }
+
+        .availability-table th {
+            background-color: #004964;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .availability-table td {
+            background-color: #fff;
+            color: #333;
+        }
+
+        /* Specific styles for availability indicators */
+        .status-high { color: #e74c3c; font-weight: bold; } /* Red for High */
+        .status-medium { color: #f39c12; font-weight: bold; } /* Orange for Medium */
+        .status-low { color: #3498db; font-weight: bold; } /* Blue for Low */
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .dashboard-container {
+                grid-template-columns: 1fr; /* Stack cards vertically on smaller screens */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+               <nav>
+    <a href="index.html">
+        <img class="nav-logo" src="../images/organ-donation-platform-logo-1.svg" alt="Organ Donation Platform">
+    </a>
+
+    <ul>
+        <li>
+            <button class="btn btn-sm btn-primary homepage">
+                <a class="hover" href="index.html">Homepage</a>
+            </button>
+        </li>
+    </ul>
+</nav>
+
+
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="dashboard-container">
+        <!-- Card for Bar Chart: Donors per Organ -->
+        <div class="card">
+            <h2>Donors per Organ</h2>
+            <!-- This is where our Bar Chart will be drawn -->
+            <canvas id="donorsBarChart"></canvas>
+        </div>
+
+        <!-- Card for Pie Chart: Requests per Organ -->
+        <div class="card">
+            <h2>Requests per Organ</h2>
+            <!-- This is where our Pie Chart will be drawn -->
+            <canvas id="requestsPieChart"></canvas>
+        </div>
+
+        <!-- Card for Line Chart: Month-wise Growth of Donations -->
+        <div class="card">
+            <h2>Month-wise Donation Growth</h2>
+            <!-- This is where our Line Chart will be drawn -->
+            <canvas id="growthLineChart"></canvas>
+        </div>
+
+        <!-- Card for Organ Availability Heat Map -->
+        <div class="card">
+            <h2>Organ Availability</h2>
+            <table class="availability-table">
+                <thead>
+                    <tr>
+                        <th>Organ</th>
+                        <th>Availability</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Static / Dummy Data for Organ Availability -->
+                    <tr>
+                        <td>Kidney</td>
+                        <td class="status-high">🔴 High</td>
+                    </tr>
+                    <tr>
+                        <td>Liver</td>
+                        <td class="status-medium">🟡 Medium</td>
+                    </tr>
+                    <tr>
+                        <td>Heart</td>
+                        <td class="status-low">🔵 Low</td>
+                    </tr>
+                    <tr>
+                        <td>Lungs</td>
+                        <td class="status-medium">🟡 Medium</td>
+                    </tr>
+                    <tr>
+                        <td>Pancreas</td>
+                        <td class="status-low">🔵 Low</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        /*
+            This script block contains all the JavaScript for our charts.
+            We are defining dummy data and then using Chart.js to draw the charts.
+            No complex logic, just simple data visualization.
+        */
+
+        // --- 1. Bar Chart: Donors per Organ ---
+        // Get the canvas element where the bar chart will be displayed
+        var donorsCtx = document.getElementById('donorsBarChart').getContext('2d');
+
+        // Define the static / dummy data for the bar chart
+        var donorsData = {
+            labels: ['Kidney', 'Liver', 'Heart', 'Lungs'], // Names of the organs
+            datasets: [{
+                label: 'Number of Donors', // Label for the data series
+                data: [150, 80, 40, 60], // Dummy numbers of donors for each organ
+                backgroundColor: [ // Colors for each bar
+                    'rgba(255, 255, 255, 0.6)',
+                    'rgba(255, 255, 255, 0.6)',
+                    'rgba(255, 255, 255, 0.6)',
+                    'rgba(255, 255, 255, 0.6)'
+                ],
+                borderColor: [ // Border colors for each bar
+                    'rgba(255, 255, 255, 1)',
+                    'rgba(255, 255, 255, 1)',
+                    'rgba(255, 255, 255, 1)',
+                    'rgba(255, 255, 255, 1)'
+                ],
+                borderWidth: 1 // Thickness of the border
+            }]
+        };
+
+        // Create the Bar Chart
+        var donorsBarChart = new Chart(donorsCtx, {
+            type: 'bar', // Specifies that this is a bar chart
+            data: donorsData, // The data we defined above
+            options: {
+                responsive: true, // Chart will resize with its container
+                scales: {
+                    y: {
+                        beginAtZero: true, // Y-axis starts from zero
+                        ticks: {
+                            color: 'white'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: 'white'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: true, // Show the legend for the dataset
+                        labels: {
+                            color: 'white'
+                        }
+                    }
+                }
+            }
+        });
+
+        // --- 2. Pie Chart: Requests per Organ ---
+        // Get the canvas element where the pie chart will be displayed
+        var requestsCtx = document.getElementById('requestsPieChart').getContext('2d');
+
+        // Define the static / dummy data for the pie chart
+        var requestsData = {
+            labels: ['Kidney', 'Liver', 'Heart', 'Lungs'], // Names of the organs
+            datasets: [{
+                label: 'Number of Requests', // Label for the data series
+                data: [300, 180, 90, 120], // Dummy numbers of requests for each organ
+                backgroundColor: [ // Colors for each slice of the pie
+                    'rgba(255, 255, 255, 0.6)',
+                    'rgba(0, 73, 100, 0.6)',
+                    'rgba(148, 225, 255, 0.6)',
+                    'rgba(0, 95, 130, 0.6)'
+                ],
+                borderColor: [ // Border colors for each slice
+                    'rgba(255, 255, 255, 1)',
+                    'rgba(0, 73, 100, 1)',
+                    'rgba(148, 225, 255, 1)',
+                    'rgba(0, 95, 130, 1)'
+                ],
+                borderWidth: 1 // Thickness of the border
+            }]
+        };
+
+        // Create the Pie Chart
+        var requestsPieChart = new Chart(requestsCtx, {
+            type: 'pie', // Specifies that this is a pie chart
+            data: requestsData, // The data we defined above
+            options: {
+                responsive: true, // Chart will resize with its container
+                plugins: {
+                    legend: {
+                        position: 'top', // Position the legend at the top
+                        labels: {
+                            color: 'white'
+                        }
+                    }
+                }
+            }
+        });
+
+        // --- 3. Line Chart: Month-wise Growth of Donations ---
+        // Get the canvas element where the line chart will be displayed
+        var growthCtx = document.getElementById('growthLineChart').getContext('2d');
+
+        // Define the static / dummy data for the line chart
+        var growthData = {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], // Months
+            datasets: [{
+                label: 'Total Donations', // Label for the data series
+                data: [20, 35, 50, 70, 85, 110], // Dummy cumulative donation numbers
+                fill: false, // Don't fill the area under the line
+                borderColor: 'rgba(255, 255, 255, 1)', // Color of the line
+                tension: 0.1 // Smoothness of the line
+            }]
+        };
+
+        // Create the Line Chart
+        var growthLineChart = new Chart(growthCtx, {
+            type: 'line', // Specifies that this is a line chart
+            data: growthData, // The data we defined above
+            options: {
+                responsive: true, // Chart will resize with its container
+                scales: {
+                    y: {
+                        beginAtZero: true, // Y-axis starts from zero
+                        ticks: {
+                            color: 'white'
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            color: 'white'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: true, // Show the legend for the dataset
+                        labels: {
+                            color: 'white'
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

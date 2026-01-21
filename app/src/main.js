@@ -528,3 +528,30 @@ window.addEventListener("load", function() {
 
   App.start();
 });
+
+const organFacts = [
+    "The human heart beats around 100,000 times a day.",
+    "The liver is the largest internal organ and can regenerate itself.",
+    "Your kidneys filter about 120-150 quarts of blood a day.",
+    "The lungs contain over 300 million tiny air sacs called alveoli.",
+    "The small intestine is about 22 feet long.",
+    "A single organ donor can save up to eight lives.",
+    "The cornea is one of the few parts of the body with no blood supply; it gets its oxygen directly from the air.",
+    "Your skin is your body's largest organ.",
+    "The pancreas produces insulin, which regulates blood sugar levels.",
+    "More than 100,000 people are on the waiting list for an organ transplant in the United States."
+];
+
+function getRandomFact() {
+    const randomIndex = Math.floor(Math.random() * organFacts.length);
+    return organFacts[randomIndex];
+}
+
+function displayRandomFact() {
+    const factElement = document.getElementById("random-fact");
+    if (factElement) {
+        factElement.textContent = getRandomFact();
+    }
+}
+
+window.addEventListener("load", displayRandomFact);

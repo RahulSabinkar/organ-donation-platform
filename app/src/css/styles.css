@@ -569,3 +569,9 @@ tr:hover {
 		transform: scale(1.0);
 	}
 }
+#random-fact-container h2,
+#random-fact-container p {
+  color: #023047 !important;
+}
+#random-fact-container h2 { font-weight: 700; }
+#random-fact-container p { font-weight: 500; }
