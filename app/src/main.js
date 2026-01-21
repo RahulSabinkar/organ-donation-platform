@@ -159,60 +159,71 @@ const App = {
         setTimeout(function(){ alert.style.display = "none"; }, 600);
     },
 
-    register: async function(user) {
-        console.log(user);
-        const fullname = document.getElementById(user+'FullName').value;
-        const age = document.getElementById(user+'Age').value;
-        const selectedGender = document.querySelector("input[name='gender']:checked");
-        const gender = (selectedGender) ? selectedGender.value : null;
-        const medical_id = document.getElementById(user+'MedicalID').value;
-        const blood_type = document.getElementById(user+'BloodType').value;
-        let checkboxes = document.querySelectorAll("input[name='Organ']:checked");
-        let organ = [];
-        checkboxes.forEach((checkbox) => {
-            organ.push(checkbox.value);
-        });
-        const weight = document.getElementById(user+'Weight').value;
-        const height = document.getElementById(user+'Height').value;
+   register: async function(user) {
+    console.log(user);
+    
+    // Get all input values
+    const fullname = document.getElementById(user+'FullName').value;
+    const age = document.getElementById(user+'Age').value;
+    const selectedGender = document.querySelector("input[name='gender']:checked");
+    const gender = (selectedGender) ? selectedGender.value : null;
+    const medical_id = document.getElementById(user+'MedicalID').value;
+    const blood_type = document.getElementById(user+'BloodType').value;
+    let checkboxes = document.querySelectorAll("input[name='Organ']:checked");
+    let organ = [];
+    checkboxes.forEach((checkbox) => {
+        organ.push(checkbox.value);
+    });
+    const weight = document.getElementById(user+'Weight').value;
+    const height = document.getElementById(user+'Height').value;
 
-        let checkedValues = false;
-        checkedValues = checkInputValues(user, fullname, age, gender, medical_id, organ, weight, height);
-        console.log("Values Checked");
-        var warning = document.querySelector(".alert.warning");
-        if (checkedValues) {
-            let validate;
-            if (user=="Pledge") {
-                validate = await this.contractInstance.methods.validatePledge(medical_id).call();
-                console.log(validate);
-            }
-            else if (user=="Donor") {
-                validate = await this.contractInstance.methods.validateDonor(medical_id).call();
-                console.log(validate);
-            }
-            else if (user=="Patient") {
-                validate = await this.contractInstance.methods.validatePatient(medical_id).call();
-                console.log(validate);
-            }
+    // ✅ Check if consent checkbox is checked for Donor or Patient
+    if ((user === "Donor" && !document.getElementById("DonorConsent").checked) ||
+        (user === "Patient" && !document.getElementById("PatientConsent").checked)) {
+        showWarning(user, "You must agree to the consent form", "#ff9800");
+        return;
+    }
 
-            if (!validate) {        
-                console.log(fullname, age, gender, medical_id, blood_type, organ, weight, height);
-                if (user=="Pledge")
-                    this.setPledge(fullname, age, gender, medical_id, blood_type, organ, weight, height);
-                else if (user=="Donor")
-                    this.setDonor(fullname, age, gender, medical_id, blood_type, organ, weight, height);
-                else if (user=="Patient") 
-                    this.setPatient(fullname, age, gender, medical_id, blood_type, organ, weight, height);
-                showWarning(user, "Registration Successful!", "#04AA6D");
-                setTimeout(function(){
-                    warning.style.opacity = "0";
-                    setTimeout(function(){ warning.style.display = "none"; }, 1200);
-                }, 5000);
-            }
-            else {
-                showWarning(user, "Medical ID already exists!", "#f44336");
-            }
+    // Validate input values
+    let checkedValues = checkInputValues(user, fullname, age, gender, medical_id, organ, weight, height);
+    console.log("Values Checked");
+    var warning = document.querySelector(".alert.warning");
+
+    if (checkedValues) {
+        let validate;
+        if (user=="Pledge") {
+            validate = await this.contractInstance.methods.validatePledge(medical_id).call();
         }
-    },
+        else if (user=="Donor") {
+            validate = await this.contractInstance.methods.validateDonor(medical_id).call();
+        }
+        else if (user=="Patient") {
+            validate = await this.contractInstance.methods.validatePatient(medical_id).call();
+        }
+
+        if (!validate) {
+            console.log(fullname, age, gender, medical_id, blood_type, organ, weight, height);
+
+            if (user=="Pledge")
+                this.setPledge(fullname, age, gender, medical_id, blood_type, organ, weight, height);
+            else if (user=="Donor")
+                this.setDonor(fullname, age, gender, medical_id, blood_type, organ, weight, height);
+            else if (user=="Patient") 
+                this.setPatient(fullname, age, gender, medical_id, blood_type, organ, weight, height);
+
+            showWarning(user, "Registration Successful!", "#04AA6D");
+            setTimeout(function(){
+                warning.style.opacity = "0";
+                setTimeout(function(){ warning.style.display = "none"; }, 1200);
+            }, 5000);
+        }
+        else {
+            showWarning(user, "Medical ID already exists!", "#f44336");
+        }
+    }
+},
+
+
 
     forwardPledge: async function() {
         const medical_id = document.getElementById('getPledgeMedicalID').innerHTML;
@@ -517,3 +528,30 @@ window.addEventListener("load", function() {
 
   App.start();
 });
+
+const organFacts = [
+    "The human heart beats around 100,000 times a day.",
+    "The liver is the largest internal organ and can regenerate itself.",
+    "Your kidneys filter about 120-150 quarts of blood a day.",
+    "The lungs contain over 300 million tiny air sacs called alveoli.",
+    "The small intestine is about 22 feet long.",
+    "A single organ donor can save up to eight lives.",
+    "The cornea is one of the few parts of the body with no blood supply; it gets its oxygen directly from the air.",
+    "Your skin is your body's largest organ.",
+    "The pancreas produces insulin, which regulates blood sugar levels.",
+    "More than 100,000 people are on the waiting list for an organ transplant in the United States."
+];
+
+function getRandomFact() {
+    const randomIndex = Math.floor(Math.random() * organFacts.length);
+    return organFacts[randomIndex];
+}
+
+function displayRandomFact() {
+    const factElement = document.getElementById("random-fact");
+    if (factElement) {
+        factElement.textContent = getRandomFact();
+    }
+}
+
+window.addEventListener("load", displayRandomFact);

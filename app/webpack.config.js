@@ -22,10 +22,15 @@ module.exports = {
     new CopyWebpackPlugin([{ from: "./src/html/view-pledges.html", to: "view-pledges.html" }]),
     new CopyWebpackPlugin([{ from: "./src/html/view-patients.html", to: "view-patients.html" }]),
     new CopyWebpackPlugin([{ from: "./src/html/transplant-matching.html", to: "transplant-matching.html" }]),
-    new CopyWebpackPlugin([{ from: "./src/css/bootstrap.css", to: "css/bootstrap.css" }]),
+    new CopyWebpackPlugin([{ from: "./src/html/impact-dashboard.html", to: "impact-dashboard.html" }]),
+    new CopyWebpackPlugin([{ from: "./node_modules/bootstrap/dist/css/bootstrap.min.css", to: "css/bootstrap.css" }]),
     new CopyWebpackPlugin([{ from: "./src/css/styles.css", to: "css/styles.css" }]),
     new CopyWebpackPlugin([{ from: "./src/css/style-home.css", to: "css/style-home.css" }]),
-    new CopyWebpackPlugin([{ from: "./src/css/fontawesome-all.css", to: "css/fontawesome-all.css" }]),
+    new CopyWebpackPlugin([{ from: "./node_modules/@fortawesome/fontawesome-free/css/all.min.css", to: "css/fontawesome-all.css" }]),
+
+
+
+
     new CopyWebpackPlugin([{ from: "./src/images/organ-donation-logo.svg", to: "images/organ-donation-logo.svg" }]),
     new CopyWebpackPlugin([{ from: "./src/images/organ-donation-logo-new.svg", to: "images/organ-donation-logo-new.svg" }]),
     new CopyWebpackPlugin([{ from: "./src/images/logo-new-final.svg", to: "images/logo-new-final.svg" }]),

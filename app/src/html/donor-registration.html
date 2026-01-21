@@ -1,141 +1,209 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,600;0,700;0,800;0,900;1,700;1,900&display=swap" rel="stylesheet">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,600;0,700;0,800;0,900;1,700;1,900&display=swap"
+      rel="stylesheet"
+    />
 
-        <link href="../css/styles.css" rel="stylesheet">
-        <link href="../css/bootstrap.css" rel="stylesheet">
-        <link href="../css/fontawesome-all.css" rel="stylesheet">
-        <link rel="icon" href="images/organ-donation-logo-new.svg">
-        <script src="../main.js"></script>
+    <link href="../css/styles.css" rel="stylesheet" />
+    <link href="../css/bootstrap.css" rel="stylesheet" />
+    <link href="../css/fontawesome-all.css" rel="stylesheet" />
+    <link rel="icon" href="images/organ-donation-logo-new.svg" />
+    <script src="../main.js"></script>
 
-        <title>Donor Registration</title>
-    </head>
+    <title>Donor Registration</title>
+  </head>
 
-    <body>
+  <body>
     <!-- start of navigation-->
     <header>
-        <div class="container">
-            <div class="row">
-                <div class="col-12">
-                    <nav>
-                        <a href="index.html"><img class="nav-logo"  src="../images/organ-donation-platform-logo-1.svg" alt="Organ Donation Platform"></a>
-                    </nav>
-                </div>
-            </div>
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <nav>
+              <a href="index.html"
+                ><img
+                  class="nav-logo"
+                  src="../images/organ-donation-platform-logo-1.svg"
+                  alt="Organ Donation Platform"
+              /></a>
+              <ul>
+                <li>
+                    <button class="btn btn-sm btn-primary homepage">
+                        <a class="hover" href="index.html">Homepage</a>
+                    </button>
+                </li>
+              </ul>
+            </nav>
+          </div>
         </div>
+      </div>
     </header>
     <!-- end of navigation-->
 
+    <div class="main-content" style="background-color: #94e1ff; min-height: calc(100vh - 100px);">
+                        <div class="container">
+                          <div class="row center-box">
+                                      <div class="col-12 did-you-know-style-section" style="margin-top: 40px; text-align: center;">
+                                        <p style="color: #005f82; font-weight: 500; font-size: 1.5em;">One organ donor can save up to <span id="donor-counter" style="color: #005f82; font-weight: 700;">0</span> lives</p>
+                                      </div>                          </div>
+                        </div>      <main>
+        <div class="container">
+          <div class="row center-box">
+            <h3>Register an organ donor</h3>
+            <div class="col-md-4 form-bg">
+              <p>
+                Full Name:
+                <input type="text" id="DonorFullName" placeholder="Full name" />
+              </p>
+              <p>Age: <input type="text" id="DonorAge" placeholder="Age" /></p>
 
-           
-            <main>
-                <div class="container">
-                    <div class="row center-box">
-                        <h3>Register an organ donor</h3>
-                        <div class="col-md-4 form-bg">
-
-                                <p>Full Name: <input type="text" id="DonorFullName" placeholder="Full name"></p>
-                                <p>Age: <input type="text" id="DonorAge" placeholder="Age"></p>
-                                
-                                <form>
-                                    <label><p>Gender:</p></label>
-                                    <div id="group">
-                                        <label>
-                                            <input type="radio" name="gender" value="Male">
-                                            <span>Male</span>
-                                        </label>
-                                        <label>
-                                            <input type="radio" name="gender" value="Female">
-                                            <span>Female</span>
-                                        </label>
-                                        <label>
-                                            <input type="radio" name="gender" value="Others">
-                                            <span>Others</span>
-                                        </label>
-                                    </div>
-                                </form>
-                                
-                                <p>Medical ID: <input type="text" id="DonorMedicalID" placeholder="Donor Medical ID"></p>
-                                <form>
-                                    <label><p>Blood Type:</p></label>
-                                        <select name="bloodtype" id="DonorBloodType">
-                                        <option value="A-">A-</option>
-                                        <option value="A+">A+</option>
-                                        <option value="B-">B-</option>
-                                        <option value="B+">B+</option>
-                                        <option value="AB-">AB-</option>
-                                        <option value="AB+">AB+</option>
-                                        <option value="O-">O-</option>
-                                        <option value="O+">O+</option>
-                                        </select>
-                                </form><br>
-                          
-                                    <form>
-                                        <div id="checkbox">
-                                            <label><p>Organ(s):</p></label>
-                                            <div id="group">
-                                                <label>
-                                                    <input type="checkbox" name="Organ" value="Left Kidney">
-                                                    <span>Left Kidney</span>
-                                                </label>
-                                                <label>                                    
-                                                    <input type="checkbox" name="Organ" value="Right Kidney">
-                                                    <span>Right Kidney</span>
-                                                </label>                                    
-                                                <label>
-                                                    <input type="checkbox" name="Organ" value="Left Lung">
-                                                    <span>Left lung</span>
-                                                </label>
-                                                <label>
-                                                    <input type="checkbox" name="Organ" value="Right Lung">
-                                                    <span>Right lung</span>
-                                                </label>
-                                                <label>
-                                                    <input type="checkbox" name="Organ" value="Liver">
-                                                    <span>Liver</span>
-                                                </label>
-                                                <label>
-                                                    <input type="checkbox" name="Organ" value="Heart">
-                                                    <span>Heart</span>
-                                                </label>
-                                                <label>
-                                                    <input type="checkbox" name="Organ" value="Pancreas">
-                                                    <span>Pancreas</span>
-                                                </label>
-                                                <label>
-                                                    <input type="checkbox" name="Organ" value="Intestine">
-                                                    <span>Intestine</span>
-                                                </label>
-                                            </div>
-                                        </div>
-                                    </form>
-                                
-                                <p>Weight (kg): <input type="text" id="DonorWeight" placeholder="Weight"></p>
-                                <p>Height (cm): <input type="text" id="DonorHeight" placeholder="Height"></p>
-                                
-                                <div id="register">
-                                    <button type="submit" class="btn btn-primary register" onclick="App.register('Donor')">Register
-                                    </button>
-                                </div>
-
-                        </div> <!-- end of col -->
-                    </div> <!-- end of row -->
-                </div> <!-- end of container -->
-                <div class="container">
-                    <div class="row center-box">
-                        <div class="col-md-5">
-                            <div class="alert warning">
-                                <span id="DonorInputCheck"></span> <!-- warning -->
-                                <span class="closebtn" onclick="App.closeAlert();">&times;</span>
-                            </div>
-                        </div>
-                    </div>
+              <form>
+                <label><p>Gender:</p></label>
+                <div id="group">
+                  <label>
+                    <input type="radio" name="gender" value="Male" />
+                    <span>Male</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="gender" value="Female" />
+                    <span>Female</span>
+                  </label>
+                  <label>
+                    <input type="radio" name="gender" value="Others" />
+                    <span>Others</span>
+                  </label>
                 </div>
-            </main>
-    </body>
+              </form>
+
+              <p>
+                Medical ID:
+                <input
+                  type="text"
+                  id="DonorMedicalID"
+                  placeholder="Donor Medical ID"
+                />
+              </p>
+              <form>
+                <label><p>Blood Type:</p></label>
+                <select name="bloodtype" id="DonorBloodType">
+                  <option value="A-">A-</option>
+                  <option value="A+">A+</option>
+                  <option value="B-">B-</option>
+                  <option value="B+">B+</option>
+                  <option value="AB-">AB-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="O-">O-</option>
+                  <option value="O+">O+</option>
+                </select>
+              </form>
+              <br />
+
+              <form>
+                <div id="checkbox">
+                  <label><p>Organ(s):</p></label>
+                  <div id="group">
+                    <label>
+                      <input type="checkbox" name="Organ" value="Left Kidney" />
+                      <span>Left Kidney</span>
+                    </label>
+                    <label>
+                      <input type="checkbox" name="Organ" value="Right Kidney" />
+                      <span>Right Kidney</span>
+                    </label>
+                    <label>
+                      <input type="checkbox" name="Organ" value="Left Lung" />
+                      <span>Left lung</span>
+                    </label>
+                    <label>
+                      <input type="checkbox" name="Organ" value="Right Lung" />
+                      <span>Right lung</span>
+                    </label>
+                    <label>
+                      <input type="checkbox" name="Organ" value="Liver" />
+                      <span>Liver</span>
+                    </label>
+                    <label>
+                      <input type="checkbox" name="Organ" value="Heart" />
+                      <span>Heart</span>
+                    </label>
+                    <label>
+                      <input type="checkbox" name="Organ" value="Pancreas" />
+                      <span>Pancreas</span>
+                    </label>
+                    <label>
+                      <input type="checkbox" name="Organ" value="Intestine" />
+                      <span>Intestine</span>
+                    </label>
+                  </div>
+                </div>
+              </form>
+
+              <p>
+                Weight (kg):
+                <input type="text" id="DonorWeight" placeholder="Weight" />
+              </p>
+              <p>
+                Height (cm):
+                <input type="text" id="DonorHeight" placeholder="Height" />
+              </p>
+              <p>
+                <input type="checkbox" id="DonorConsent" /> I agree to the consent
+                form
+              </p>
+
+              <div id="register">
+                <button
+                  type="submit"
+                  class="btn btn-primary register"
+                  onclick="App.register('Donor')"
+                >
+                  Register
+                </button>
+              </div>
+            </div>
+            <!-- end of col -->
+          </div>
+          <!-- end of row -->
+        </div>
+        <!-- end of container -->
+        <div class="container">
+          <div class="row center-box">
+            <div class="col-md-5">
+              <div class="alert warning">
+                <span id="DonorInputCheck"></span>
+                <!-- warning -->
+                <span class="closebtn" onclick="App.closeAlert();">&times;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    </div> <!-- Close main-content div -->
+    <script>
+      const counter = document.getElementById('donor-counter');
+      const target = 8;
+      const duration = 2000; // 2 seconds
+      const interval = duration / target;
+
+      let current = 0;
+      const timer = setInterval(() => {
+          if (current >= target) {
+              clearInterval(timer);
+              current = target;
+          }
+          counter.innerText = current;
+          current++;
+      }, interval);
+    </script>
+  </body>
 </html>

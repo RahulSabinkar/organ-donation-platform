@@ -25,6 +25,13 @@
                     <div class="col-12">
                         <nav>
                             <a href="index.html"><img class="nav-logo" src="../images/organ-donation-platform-logo-1.svg" alt="Organ Donation Platform"></a>
+                            <ul>
+                                <li>
+                                    <button class="btn btn-sm btn-primary homepage">
+                                        <a class="hover" href="index.html">Homepage</a>
+                                    </button>
+                                </li>
+                            </ul>
                         </nav>
                     </div>
                 </div>
@@ -118,11 +125,15 @@
                         <p>Height (cm): <input type="text" id="PatientHeight" placeholder="Height"></p>
 
                         <div id="register">
-                            <p id="PatientValidateCheck"></p>
-                            <p id="PatientConfirmationCheck"></p>
-                            <p id="PatientValuesCheck"></p>
-                            <button type="submit" class="btn btn-primary register" onclick="App.register('Patient')">Register</button>
-                        </div>
+    <p>
+      <input type="checkbox" id="PatientConsent" /> I agree to the consent form
+    </p>
+    <p id="PatientValidateCheck"></p>
+    <p id="PatientConfirmationCheck"></p>
+    <p id="PatientValuesCheck"></p>
+    <button type="submit" class="btn btn-primary register" onclick="App.register('Patient')">Register</button>
+</div>
+
                     </div> <!-- end of col -->                
                 </div> <!-- end of row -->
             </div> <!-- end of container -->
