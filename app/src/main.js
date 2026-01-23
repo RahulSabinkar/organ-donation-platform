@@ -159,6 +159,31 @@ const App = {
         setTimeout(function(){ alert.style.display = "none"; }, 600);
     },
 
+    displayCounts: async function() {
+        console.log("Fetching counts...");
+        try {
+            const donorCount = await this.contractInstance.methods.getCountOfDonors().call();
+            const totalDonorsEl = document.getElementById("totalDonors");
+            if (totalDonorsEl) {
+                totalDonorsEl.innerText = donorCount;
+            }
+
+            const patientCount = await this.contractInstance.methods.getCountOfPatients().call();
+            const totalPatientsEl = document.getElementById("totalPatients");
+            if (totalPatientsEl) {
+                totalPatientsEl.innerText = patientCount;
+            }
+
+            const matchesFound = await this.contractInstance.methods.getMatchCount().call();
+            const totalCompletedTransplantsEl = document.getElementById("totalCompletedTransplants");
+            if (totalCompletedTransplantsEl) {
+                totalCompletedTransplantsEl.innerText = matchesFound;
+            }
+        } catch (error) {
+            console.error("Error fetching counts:", error);
+        }
+    },
+
    register: async function(user) {
     console.log(user);
     
@@ -204,18 +229,24 @@ const App = {
         if (!validate) {
             console.log(fullname, age, gender, medical_id, blood_type, organ, weight, height);
 
-            if (user=="Pledge")
-                this.setPledge(fullname, age, gender, medical_id, blood_type, organ, weight, height);
-            else if (user=="Donor")
-                this.setDonor(fullname, age, gender, medical_id, blood_type, organ, weight, height);
-            else if (user=="Patient") 
-                this.setPatient(fullname, age, gender, medical_id, blood_type, organ, weight, height);
+            try {
+                if (user=="Pledge")
+                    await this.setPledge(fullname, age, gender, medical_id, blood_type, organ, weight, height);
+                else if (user=="Donor")
+                    await this.setDonor(fullname, age, gender, medical_id, blood_type, organ, weight, height);
+                else if (user=="Patient") 
+                    await this.setPatient(fullname, age, gender, medical_id, blood_type, organ, weight, height);
 
-            showWarning(user, "Registration Successful!", "#04AA6D");
-            setTimeout(function(){
-                warning.style.opacity = "0";
-                setTimeout(function(){ warning.style.display = "none"; }, 1200);
-            }, 5000);
+                showWarning(user, "Registration Successful!", "#04AA6D");
+                this.displayCounts();
+                setTimeout(function(){
+                    warning.style.opacity = "0";
+                    setTimeout(function(){ warning.style.display = "none"; }, 1200);
+                }, 5000);
+            } catch (error) {
+                console.error("Transaction failed:", error);
+                showWarning(user, "Transaction failed: " + error.message, "#f44336");
+            }
         }
         else {
             showWarning(user, "Medical ID already exists!", "#f44336");
@@ -484,6 +515,7 @@ const App = {
                         console.log("Checking donor organ: "+donor[j].organs[doi])
                         if (patientbloodtype==donor[j].bloodtype && patientorgans[poi]==donor[j].organs[doi]) {
                             matchedOrgan = true;
+                            
                             console.log("Matched: "+patientname+" "+patientorgans[poi]+"<->"+donor[j].name+" "+donor[j].organs[doi]);
                             match = [
                                 { "Patient Name": patientname, "Patient Organ": patientorgans[poi], "Patient Medical ID": patientIDs[i],"": "↔️", "Donor Medical ID": donorIDs[j], "Donor Organ": donor[j].organs[doi], "Donor Name": donor[j].name},
@@ -515,18 +547,20 @@ const App = {
         }
         const spinner = document.querySelector(".spinner");
         spinner.style.display = "none";
+        this.displayCounts();
     }
 
 }
 
 window.App = App;
 
-window.addEventListener("load", function() {
+window.addEventListener("load", async function() {
     App.web3 = new Web3(
       new Web3.providers.HttpProvider("http://127.0.0.1:7545"),
     );
 
-  App.start();
+  await App.start();
+  App.displayCounts(); // Call the new function to display counts
 });
 
 const organFacts = [
